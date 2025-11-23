@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Upload a video for deepfake detection</h2>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="file" name="video" accept="video/mp4,video/*" required>
+      <input type="submit" value="Analyze">
+    </form>
+    <h3>Processed Video:</h3>
+    {% if filename %}
+      <video width="640" controls>
+        <source src="{{ url_for('static_files', filename=filename) }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    {% elif error %}
+      <p style="color:red;">{{ error }}</p>
+    {% endif %}
+  </body>
+</html>
